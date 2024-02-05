@@ -1,6 +1,8 @@
 # Introduction
 
-![image](https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/a883bd48-d6ea-441f-b1bc-8d3c277f8a04)
+<p align="center">
+  <img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/a883bd48-d6ea-441f-b1bc-8d3c277f8a04" alt="image">
+</p>
 In this exercise, we must code a line tracker that should work for different tracks and cars.
 The track has a red line in the middle of it, so in order to prevent the car from leaving the track, we must detect the red line centroid and take actions depending on the centroid position.
 

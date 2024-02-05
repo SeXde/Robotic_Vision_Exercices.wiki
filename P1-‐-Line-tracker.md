@@ -1,0 +1,15 @@
+# Introduction
+
+In this exercise, we must code a line tracker that should work for different tracks and cars.
+The track has a red line in the middle of it, so in order to prevent the car from leaving the track, we must detect the red line centroid and take actions depending on the centroid position.
+
+# Red line centroid detection
+
+The first part of the exercise is really simple; we only have to detect the red line contour and then extract the mass center of it.
+This can be done easily by making use of _opencv_ and _numpy_ libraries, which provide all the tools necessary.
+
+* Extract the image from the car's cameras using the _HAL_ library.
+* Convert the image to HSV color.
+* Create and apply a red mask to the HSV image.
+* Detect the masked image contours.
+* Extract mass centers from the masked image contours.

@@ -16,3 +16,6 @@ This can be done easily by making use of _opencv_ and _numpy_ libraries, which p
 * Create and apply a red mask to the HSV image.
 * Detect the masked image contours.
 * Extract mass centers from the masked image contours.
+<p align="center">
+  <img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/b4b11e9c-7571-4a27-8813-c63077eaf7db" alt="image">
+</p>

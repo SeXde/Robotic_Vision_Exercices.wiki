@@ -33,3 +33,4 @@ In this case, something weird happened, and maybe additional actions must be tak
 
 # Car control
 
+In this exercise part, we must control the angular and regular car speed

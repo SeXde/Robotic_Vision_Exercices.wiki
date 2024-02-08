@@ -11,11 +11,16 @@ The track has a red line in the middle of it, so in order to prevent the car fro
 The first part of the exercise is really simple; we only have to detect the red line contour and then extract the mass center of it.
 This can be done easily by making use of _opencv_ and _numpy_ libraries, which provide all the tools necessary.
 
+
 * Extract the image from the car's cameras using the _HAL_ library.
 * Convert the image to HSV color.
 * Create and apply a red mask to the HSV image.
 * Detect the masked image contours.
 * Extract mass centers from the masked image contours.
+
+<p align="center">
+  <img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/58c9ea27-f1a5-4b76-b427-8defae6b4b19" alt="image">
+</p>
 
 There are some corner cases that we must be aware of, for example is there is no contour detected.
 In this case, something weird happened, and maybe additional actions must be taken in order to correct this situation.

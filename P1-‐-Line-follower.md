@@ -57,4 +57,4 @@ This version introduces two different _PDs_, for regular and angular speeds.
 The angular speed _PD_ remains the same as in the 0.1.X version; on the other hand, the regular speed is now controlled by a _PD_.
 
 
-This _PD_ has a few changes. First, I've added a new term, _acc_, which takes the last _n_ errors and calculates the mean error. This is made for the purpose of "smoothing" the speed changes between frames. Speed is calculated within the following function: $speed = 1/(p + acc + d + epsilon)$, where $speed \in [-0, M]$ being $M$ the max speed and $epsilon$ is added owing to avoid zero divions.
+This _PD_ has a few changes. First, I've added a new term, _acc_, which takes the last _n_ errors and calculates the mean error. This is made for the purpose of "smoothing" the speed changes between frames. Speed is calculated within the following function: $speed = 1/(p + acc + d + epsilon)$, where $speed \in [0, M]$ being $M$ the max speed and $epsilon$ is added owing to avoid zero divions.

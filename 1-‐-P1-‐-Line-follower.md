@@ -103,10 +103,6 @@ The error has been normalized, which can be done easily by dividing by the max e
 
 The angular speed remains the same; it uses a PD controller.
 
-## Acceleration
-
-The acceleration is now controlled by a _PD_.
-
 
 This _PD_ has a few changes. First, I've added a new term, _acc_, which takes the last _n_ errors and calculates the mean error. This is made for the purpose of "smoothing" the acceleration changes between frames. Acceleration is calculated within the following function: $acceleration = 1/(p + acc + d + epsilon)$, where $acceleration \in [N, M]$ being $M$ the max acceleration, $N$ the min acceleration and $epsilon$ is added owing to avoid zero divions.
 
@@ -124,11 +120,27 @@ Instead of printing angular speed and acceleration in the console, now I use the
   <p align="center">Debugging.</p>
 </p>
 
+<br>
+
 # Version 3
 
-## Centroid detection
+There are a lot of changes in this version, such as states, curve and straight PIDs, curve detection, and acceleration.
 
-## Angular speed
+
+The usage of states and new PIDs has improved the lap time but has also increased the model parameters.
+
+## Curve detection
+
+I've sweated over this part. There are a lot of methods for comparing numbers, and after many attempts, I picked the easiest, and it worked.
+In order to test the different methods, I coded a simple test, but it helped a lot to find the best one.
+
+
+<p align="center">
+  <img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/7097144c-af3b-4ebf-b3ff-f2d2d6ecf91c" alt="image" width="400px">
+  <p align="center">Yay! 😈.</p>
+</p>
+
+## States
 
 ## Acceleration
 

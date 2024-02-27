@@ -1,0 +1,1 @@
+This Wiki documents all the exercises performed in the Robotic Vision subject.

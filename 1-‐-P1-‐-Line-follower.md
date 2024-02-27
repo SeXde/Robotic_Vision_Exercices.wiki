@@ -7,7 +7,15 @@
 In this exercise, we must code a line tracker that should work for different tracks and cars.
 The track has a red line in the middle of it, so in order to prevent the car from leaving the track, we must detect the red line centroid and take actions depending on the centroid position.
 
-# Red line centroid detection
+<br>
+
+# Version 1
+
+This is the first version of the exercise; this version only implements one PD for the angular speed and one function for the aceleration.
+
+This version had good results; nevertheless, the car was going slow due to the aceleration function, which must be properly modeled to obtain more aceleration in the curves.
+
+## Centroid detection
 
 The first part of the exercise is really simple; we only have to detect the red line contour and then extract the mass center of it.
 This can be done easily by making use of _opencv_ and _numpy_ libraries, which provide all the tools necessary.
@@ -31,17 +39,16 @@ In this case, the last contour detected is returned.
   <p align="center">Red line with centroid (green).</p>
 </p>
 
-# Car control
+## Angular speed
 
-In this exercise part, we must control the angular and regular car speed.
-There are various approaches for controlling the car speed, for example, _PID_.
-
-## 0.1.X version
-In this version, I've implemented a simple _PD_ control for the angular speed, and for the regular speed, I've used an exponential function.
+In this version, I've implemented a simple _PD_ control for the angular speed, and for the aceleration, I've used an exponential function.
 The error is computed by substracting the current x-coordinate centroid position from the ideal x-coordinate centroid position.
 _P_ is the current error multiplied by a constant _k_p_ and _D_ is the difference between the current error and the last error multiplied by a constant _k_d_. This PD will return the angular speed.
 
-For the regular speed, I've made a really simple assumption: when the angular speed is high, we are taking a curve; therefore, we should reduce the regular speed, and if the angular speed is low, we are most probably going straight, hence we can go faster.
+
+## Acceleration
+
+For the aceleration, I've made a really simple assumption: when the angular speed is high, we are taking a curve; therefore, we should reduce the aceleration, and if the angular speed is low, we are most probably going straight, hence we can go faster.
 
 This can be modeled with the following function: $f(x) = 1/e^x * k$ where $k$ is a constant that can be expressed as "how fast you can go in a straight line.".
 
@@ -50,11 +57,79 @@ This can be modeled with the following function: $f(x) = 1/e^x * k$ where $k$ is
   <p align="center">Exponential function used for mapping the regular speed.</p>
 </p>
 
-This version had good results; nevertheless, the car was going slow due to the regular speed function, which has to be modeled properly in order to get more speed in curves.
+## Debugging
 
-## 0.2.X version
-This version introduces two different _PDs_, for regular and angular speeds.
-The angular speed _PD_ remains the same as in the 0.1.X version; on the other hand, the regular speed is now controlled by a _PD_.
+Debugging in this version is quite _"mariachi"_; it just prints the acceleration and the angular speed in the console.
+
+<p align="center">
+  <img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/03ae8f43-d618-4482-9652-5e10be52bb87" alt="image" width="400px">
+  <p align="center">Version 1 debugging.</p>
+</p>
 
 
-This _PD_ has a few changes. First, I've added a new term, _acc_, which takes the last _n_ errors and calculates the mean error. This is made for the purpose of "smoothing" the speed changes between frames. Speed is calculated within the following function: $speed = 1/(p + acc + d + epsilon)$, where $speed \in [0, M]$ being $M$ the max speed and $epsilon$ is added owing to avoid zero divions.
+# Version 2
+
+This version modifies several points, such as centroid detection, acceleration, curve detection and debugging.
+
+
+The lap time has improved, but the PID adjustment was literally hell.
+I tried with a lot of combinations, just look at this 💀💀💀.
+
+<p align="center">
+  <img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/f564e14d-8e2e-4ce3-91f3-370d3cf49349" alt="image" width="400px">
+  <p align="center">Model parameters.</p>
+</p>
+
+## Centroid detection
+
+In the last version, I forgot to calibrate the desired x point, which is really easy to do by just placing the car correctly in the middle of the line.
+
+In addition, the centroid point is not the best reference because it is too close to the car, resulting in nervous behavior.
+
+The new reference point is obtained by finding a point on the detected contour that is far enough away to get rid of the nervous behavior.
+
+
+<p align="center">
+  <img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/2cc036af-5853-4a4a-8132-6328a95eb2ef" alt="image" width="400px">
+  <p align="center">New reference point.</p>
+</p>
+
+
+## Error
+
+The error has been normalized, which can be done easily by dividing by the max error, where $max error = max(x, width - x)$ and $x$ is the reference point x coordinate.
+
+## Angular speed
+
+The angular speed remains the same; it uses a PD controller.
+
+## Acceleration
+
+The acceleration is now controlled by a _PD_.
+
+
+This _PD_ has a few changes. First, I've added a new term, _acc_, which takes the last _n_ errors and calculates the mean error. This is made for the purpose of "smoothing" the acceleration changes between frames. Acceleration is calculated within the following function: $acceleration = 1/(p + acc + d + epsilon)$, where $acceleration \in [N, M]$ being $M$ the max acceleration, $N$ the min acceleration and $epsilon$ is added owing to avoid zero divions.
+
+
+## Curve detection
+
+Inspired by [Javi's WiKi 🦍](https://github.com/jamarma/vision-robotica-2023-2024/wiki/P1:-Follow-Line), I've used the contour and convex hull area for the curve detection.
+
+## Debugging
+
+Instead of printing angular speed and acceleration in the console, now I use the frame, and I also print the current error and an arrow going from the current detected reference point to the desired reference point. It's really cool 😏😎.
+
+<p align="center">
+  <img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/fc2d5f88-dc4e-4400-a8b7-6a2a81e7db33" alt="image" width="400px">
+  <p align="center">Debugging.</p>
+</p>
+
+# Version 3
+
+## Centroid detection
+
+## Angular speed
+
+## Acceleration
+
+## Debugging

@@ -176,4 +176,6 @@ Now that I've developed a reliable method for curve detection, I'm able to imple
 
 ## Linear speed
 
-## Debugging
+As the saying goes, if it works, don't touch it. That's why I rescue the linear speed idea that I had in the section [Version 1 - Linear speed](#linear-speed), but this time the function is something like this: $f(x) = 1 / (x + epsilon)$, where $x$ is the angular speed.
+
+Another significant change is that now I have two different maximum linear speeds, one for the curves and the other for the straights.

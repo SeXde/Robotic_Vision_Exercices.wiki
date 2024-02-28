@@ -187,3 +187,12 @@ Now that I've developed a reliable method for curve detection, I'm able to imple
 As the saying goes, if it works, don't touch it. That's why I rescue the linear speed idea that I had in the section [Version 1 - Linear speed](#linear-speed), but this time the function is something like this: $f(x) = 1 / (x + epsilon)$, where $x$ is the angular speed.
 
 Another significant change is that now I have two different maximum linear speeds, one for the curves and the other for the straights.
+
+
+
+# Results
+
+# Future work
+
+PD tuning was a really painful and braindead task. I expended hours literally doing nothing, so I was asking myself if it was possible to use neural networks.
+It turns out that there are some papers covering this problem: [Paper 1](https://arxiv.org/ftp/arxiv/papers/1512/1512.07529.pdf), [Paper 2](https://www.researchgate.net/publication/332152709_PID_Tuning_with_Neural_Networks), etc. Even I found someone asking this on the [Matlab forum](https://es.mathworks.com/matlabcentral/answers/731268-pid-tuning-with-neural-network).

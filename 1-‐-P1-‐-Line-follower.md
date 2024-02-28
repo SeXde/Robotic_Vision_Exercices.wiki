@@ -80,6 +80,10 @@ I tried with a lot of combinations, just look at this 💀💀💀.
   <p align="center">Model parameters.</p>
 </p>
 
+<p align="center">
+  <img src="https://media1.tenor.com/m/QbXZPMnU8osAAAAC/aaahh-shit.gif" alt="animated" />
+</p>
+
 ## Centroid detection
 
 In the last version, I forgot to calibrate the desired x point, which is really easy to do by just placing the car correctly in the middle of the line.

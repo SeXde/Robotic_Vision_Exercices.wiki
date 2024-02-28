@@ -11,9 +11,9 @@ The track has a red line in the middle of it, so in order to prevent the car fro
 
 # Version 1
 
-This is the first version of the exercise; this version only implements one PD for the angular speed and one function for the aceleration.
+This is the first version of the exercise; this version only implements one PD for the angular speed and one function for the linear speed.
 
-This version had good results; nevertheless, the car was going slow due to the aceleration function, which must be properly modeled to obtain more aceleration in the curves.
+This version had good results; nevertheless, the car was going slow due to the linear speed function, which must be properly modeled to obtain more linear speed in the curves.
 
 ## Centroid detection
 
@@ -41,14 +41,14 @@ In this case, the last contour detected is returned.
 
 ## Angular speed
 
-In this version, I've implemented a simple _PD_ control for the angular speed, and for the aceleration, I've used an exponential function.
+In this version, I've implemented a simple _PD_ control for the angular speed, and for the linear speed, I've used an exponential function.
 The error is computed by substracting the current x-coordinate centroid position from the ideal x-coordinate centroid position.
 _P_ is the current error multiplied by a constant _k_p_ and _D_ is the difference between the current error and the last error multiplied by a constant _k_d_. This PD will return the angular speed.
 
 
-## Acceleration
+## Linear speed
 
-For the aceleration, I've made a really simple assumption: when the angular speed is high, we are taking a curve; therefore, we should reduce the aceleration, and if the angular speed is low, we are most probably going straight, hence we can go faster.
+For the linear speed, I've made a really simple assumption: when the angular speed is high, we are taking a curve; therefore, we should reduce the linear speed, and if the angular speed is low, we are most probably going straight, hence we can go faster.
 
 This can be modeled with the following function: $f(x) = 1/e^x * k$ where $k$ is a constant that can be expressed as "how fast you can go in a straight line.".
 
@@ -59,7 +59,7 @@ This can be modeled with the following function: $f(x) = 1/e^x * k$ where $k$ is
 
 ## Debugging
 
-Debugging in this version is quite _"mariachi"_; it just prints the acceleration and the angular speed in the console.
+Debugging in this version is quite _"mariachi"_; it just prints the linear speed and the angular speed in the console.
 
 <p align="center">
   <img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/03ae8f43-d618-4482-9652-5e10be52bb87" alt="image" width="400px">
@@ -69,7 +69,7 @@ Debugging in this version is quite _"mariachi"_; it just prints the acceleration
 
 # Version 2
 
-This version modifies several points, such as centroid detection, acceleration, curve detection and debugging.
+This version modifies several points, such as centroid detection, linear speed, curve detection and debugging.
 
 
 The lap time has improved, but the PID adjustment was literally hell.
@@ -104,7 +104,7 @@ The error has been normalized, which can be done easily by dividing by the max e
 The angular speed remains the same; it uses a PD controller.
 
 
-This _PD_ has a few changes. First, I've added a new term, _acc_, which takes the last _n_ errors and calculates the mean error. This is made for the purpose of "smoothing" the acceleration changes between frames. Acceleration is calculated within the following function: $acceleration = 1/(p + acc + d + epsilon)$, where $acceleration \in [N, M]$ being $M$ the max acceleration, $N$ the min acceleration and $epsilon$ is added owing to avoid zero divions.
+This _PD_ has a few changes. First, I've added a new term, _acc_, which takes the last _n_ errors and calculates the mean error. This is made for the purpose of "smoothing" the linear speed changes between frames. Linear speed is calculated within the following function: $lspeed = 1/(p + acc + d + epsilon)$, where $lspeed \in [N, M]$ being $M$ the max linear speed, $N$ the min linear speed and $epsilon$ is added owing to avoid zero divions.
 
 
 ## Curve detection
@@ -113,7 +113,7 @@ Inspired by [Javi's WiKi 🦍](https://github.com/jamarma/vision-robotica-2023-2
 
 ## Debugging
 
-Instead of printing angular speed and acceleration in the console, now I use the frame, and I also print the current error and an arrow going from the current detected reference point to the desired reference point. It's really cool 😏😎.
+Instead of printing angular speed and linear speed in the console, now I use the frame, and I also print the current error and an arrow going from the current detected reference point to the desired reference point. It's really cool 😏😎.
 
 <p align="center">
   <img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/fc2d5f88-dc4e-4400-a8b7-6a2a81e7db33" alt="image" width="400px">
@@ -124,7 +124,7 @@ Instead of printing angular speed and acceleration in the console, now I use the
 
 # Version 3
 
-There are a lot of changes in this version, such as states, curve and straight PIDs, curve detection, and acceleration.
+There are a lot of changes in this version, such as states, curve and straight PIDs, curve detection, and linear speed.
 
 
 The usage of states and new PIDs has improved the lap time but has also increased the model parameters.
@@ -147,6 +147,6 @@ In order to test the different methods, I coded a simple test, but it helped a l
 
 ## States
 
-## Acceleration
+## Linear speed
 
 ## Debugging

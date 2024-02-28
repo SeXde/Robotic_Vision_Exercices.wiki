@@ -43,8 +43,12 @@ In this case, the last contour detected is returned.
 
 In this version, I've implemented a simple _PD_ control for the angular speed, and for the linear speed, I've used an exponential function.
 The error is computed by substracting the current x-coordinate centroid position from the ideal x-coordinate centroid position.
-_P_ is the current error multiplied by a constant _k_p_ and _D_ is the difference between the current error and the last error multiplied by a constant _k_d_. This PD will return the angular speed.
+$P$ is the current error multiplied by a constant $k_p$ and $D$ is the difference between the current error and the last error multiplied by a constant $k_d$. This PD will return the angular speed.
 
+<p align="center">
+  <img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/f143d741-f71b-4039-8c41-a9e08929af56" alt="image" width="400px">
+  <p align="center">PD controller diagram.</p>
+</p>
 
 ## Linear speed
 
@@ -173,6 +177,10 @@ Now that I've developed a reliable method for curve detection, I'm able to imple
 - Curve: the last and current frames are curves; the F1 car will work in _"curve mode"_.
 - Straight: the last and current frames are straight; the F1 car will work in _"straight mode"_.
 
+<p align="center">
+  <img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/4271bae1-e27a-42fd-8cc0-8c33feed9e72" alt="image" width="400px">
+  <p align="center">An example of a state machine.</p>
+</p>
 
 ## Linear speed
 

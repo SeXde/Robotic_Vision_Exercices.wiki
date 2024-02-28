@@ -81,7 +81,7 @@ I tried with a lot of combinations, just look at this 💀💀💀.
 </p>
 
 <p align="center">
-  <img src="https://media1.tenor.com/m/QbXZPMnU8osAAAAC/aaahh-shit.gif" alt="animated" />
+  <img src="https://media1.tenor.com/m/QbXZPMnU8osAAAAC/aaahh-shit.gif" alt="animated" width="400px"/>
 </p>
 
 ## Centroid detection
@@ -128,10 +128,11 @@ Instead of printing angular speed and linear speed in the console, now I use the
 
 # Version 3
 
-There are a lot of changes in this version, such as states, curve and straight PIDs, curve detection, and linear speed.
+There are a lot of changes in this version, such as states, curve and straight PIDs, curve detection, linear speed and angular speed.
 
 
 The usage of states and new PIDs has improved the lap time but has also increased the model parameters.
+
 
 ## Curve detection
 
@@ -145,12 +146,33 @@ In order to test the different methods, I coded a simple test, but it helped a l
 </p>
 
 <p align="center">
-  <img src="https://media1.tenor.com/m/HL9M53kSL_gAAAAC/king-lil-jay-10k.gif" alt="animated" />
+  <img src="https://media1.tenor.com/m/HL9M53kSL_gAAAAC/king-lil-jay-10k.gif" alt="animated" width="400px" />
 </p>
 
 
+## Angular speed
+
+After many attempts, I ended up discarding the $acc$ term explained in [this section](#angular-speed-1), but the rest remains the same.
+
+
+Now, the angular speed is being computed differently for curves and straights; there are two PIDs, one for curves and the other for straights. This is a big improvement since now I can keep the car straight on a straight line.
+
+
+The bad part is that I have to tune $k_p$ and $k_d$ twice.
+<p align="center">
+  <img src="https://media1.tenor.com/m/uCJe6w_xDr4AAAAC/panda-angry.gif" alt="animated" width="400px"/>
+</p>
 
 ## States
+
+Now that I've developed a reliable method for curve detection, I'm able to implement states. Shout out to [Javi](https://github.com/jamarma/vision-robotica-2023-2024/wiki/P1:-Follow-Line) for the idea 😏😉.
+
+- Init state: when the last frame is None, the F1 car will get the maximum linear speed.
+- Acceleration: when the last frame is a curve and the current frame is a straight, the F1 car will get the linear speed multiplied by an acceleration factor.
+- Deceleration: when the last frame is straight and the current frame is a curve, the F1 car will get the linear speed multiplied by a deceleration factor.
+- Curve: the last and current frames are curves; the F1 car will work in _"curve mode"_.
+- Straight: the last and current frames are straight; the F1 car will work in _"straight mode"_.
+
 
 ## Linear speed
 

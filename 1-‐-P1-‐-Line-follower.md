@@ -135,13 +135,14 @@ I've sweated over this part. There are a lot of methods for comparing numbers, a
 In order to test the different methods, I coded a simple test, but it helped a lot to find the best one.
 
 
-![Alt Text](https://media1.tenor.com/m/HL9M53kSL_gAAAAC/king-lil-jay-10k.gif)
-
 <p align="center">
   <img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/7097144c-af3b-4ebf-b3ff-f2d2d6ecf91c" alt="image" width="400px">
   <p align="center">Yay! 😈.</p>
 </p>
 
+<p align="center">
+  <img src="https://media1.tenor.com/m/HL9M53kSL_gAAAAC/king-lil-jay-10k.gif" alt="animated" />
+</p>
 
 
 

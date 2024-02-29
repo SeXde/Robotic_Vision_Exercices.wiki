@@ -207,6 +207,10 @@ This section contains the videos of each circuit.
 
 ## Montreal
 
+<div align="center">
+  <a href="https://youtu.be/ozVhrqyNl5w"><img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/ba708c89-61fe-473e-aafd-059e858b453f" alt="Youtube video" width="100px"></a>
+</div>
+
 ## Nürburgring
 
 # Future work

@@ -213,6 +213,10 @@ This section contains the videos of each circuit.
 
 ## Nürburgring
 
+<div align="center">
+  <a href="https://youtu.be/2BnDDbCjjBY"><img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/ba708c89-61fe-473e-aafd-059e858b453f" alt="Youtube video" width="100px"></a>
+</div>
+
 # Future work
 
 PD tuning was a really painful and braindead task. I expended hours literally doing nothing, so I was asking myself if it was possible to use neural networks.

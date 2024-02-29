@@ -195,14 +195,14 @@ This section contains the videos of each circuit.
 
 
 <div align="center">
-  <a href="https://www.youtube.com/watch?v=sP2efbn5nwU"><img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExMmkzN3VmOW14ZGQ0c3Zna205amJvZzR1cWVxZjNvd2ZsMGl0cWE4YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/13Nc3xlO1kGg3S/giphy.gif" alt="Youtube video" width="400px"></a>
+  <a href="https://www.youtube.com/watch?v=sP2efbn5nwU"><img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/ba708c89-61fe-473e-aafd-059e858b453f" alt="Youtube video" width="100px"></a>
 </div>
 
 
 ## Montmelo
 
 <div align="center">
-  <a href="https://www.youtube.com/watch?v=nAWItA7CHQU"><img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExMmkzN3VmOW14ZGQ0c3Zna205amJvZzR1cWVxZjNvd2ZsMGl0cWE4YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/13Nc3xlO1kGg3S/giphy.gif" alt="Youtube video" width="400px"></a>
+  <a href="https://www.youtube.com/watch?v=nAWItA7CHQU"><img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/ba708c89-61fe-473e-aafd-059e858b453f" alt="Youtube video" width="100px"></a>
 </div>
 
 ## Montreal

@@ -189,7 +189,7 @@ Another significant change is that now I have two different maximum linear speed
 # Results
 
 
-This section contains the videos for each circuit.
+This section contains the videos of each circuit.
 
 ## Simple
 
@@ -197,7 +197,6 @@ This section contains the videos for each circuit.
 <div align="center">
   <a href="https://www.youtube.com/watch?v=sP2efbn5nwU"><img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/5a0fe37c-0503-487c-808f-5a90af2792bc" alt="Youtube video" width="400px"></a>
 </div>
-
 
 
 ## Montmelo

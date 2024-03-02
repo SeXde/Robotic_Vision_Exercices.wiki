@@ -108,6 +108,8 @@ The error has been normalized, which can be done easily by dividing by the max e
 The angular speed remains the same; it uses a PD controller.
 
 
+## Linear speed
+
 This _PD_ has a few changes. First, I've added a new term, _acc_, which takes the last _n_ errors and calculates the mean error. This is made for the purpose of "smoothing" the linear speed changes between frames. Linear speed is calculated within the following function: $lspeed = 1/(p + acc + d + epsilon)$, where $lspeed \in [N, M]$ being $M$ the max linear speed, $N$ the min linear speed and $epsilon$ is added owing to avoid zero divions.
 
 
@@ -152,10 +154,7 @@ In order to test the different methods, I coded a simple test, but it helped a l
 
 ## Angular speed
 
-After many attempts, I ended up discarding the $acc$ term explained in [this section](#angular-speed-1), but the rest remains the same.
-
-
-Now, the angular speed is being computed differently for curves and straights; there are two PIDs, one for curves and the other for straights. This is a big improvement since now I can keep the car straight on a straight line.
+Now, the angular speed is being computed differently for curves and straights; there are two PIDs, one for curves and the other for straights. This is a big improvement since now I can keep the car straight on a straight line and faster than curves.
 
 
 The bad part is that I have to tune $k_p$ and $k_d$ twice.
@@ -177,6 +176,8 @@ Now that I've developed a reliable method for curve detection, I'm able to imple
   <img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/4271bae1-e27a-42fd-8cc0-8c33feed9e72" alt="image" width="400px">
   <p align="center">An example of a state machine.</p>
 </p>
+
+States bring that extra help when the car is going too fast before taking a curve or vice versa.
 
 ## Linear speed
 

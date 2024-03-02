@@ -98,11 +98,6 @@ The new reference point is obtained by finding a point on the detected contour t
   <p align="center">New reference point.</p>
 </p>
 
-
-## Error
-
-The error has been normalized, which can be done easily by dividing by the max error, where $max error = max(x, width - x)$ and $x$ is the reference point x coordinate.
-
 ## Angular speed
 
 The angular speed remains the same; it uses a PD controller.
@@ -112,6 +107,9 @@ The angular speed remains the same; it uses a PD controller.
 
 This _PD_ has a few changes. First, I've added a new term, _acc_, which takes the last _n_ errors and calculates the mean error. This is made for the purpose of "smoothing" the linear speed changes between frames. Linear speed is calculated within the following function: $lspeed = 1/(p + acc + d + epsilon)$, where $lspeed \in [N, M]$ being $M$ the max linear speed, $N$ the min linear speed and $epsilon$ is added owing to avoid zero divions.
 
+## Error
+
+The error has been normalized, which can be done easily by dividing by the max error, where $max error = max(x, width - x)$ and $x$ is the reference point x coordinate.
 
 ## Curve detection
 
@@ -136,6 +134,24 @@ There are a lot of changes in this version, such as states, curve and straight P
 The usage of states and new PIDs has improved the lap time but has also increased the model parameters.
 
 
+## Angular speed
+
+Now, the angular speed is being computed differently for curves and straights; there are two PIDs, one for curves and the other for straights. This is a big improvement since now I can keep the car straight on a straight line and faster than curves.
+
+
+The bad part is that I have to tune $k_p$ and $k_d$ twice.
+<p align="center">
+  <img src="https://media1.tenor.com/m/uCJe6w_xDr4AAAAC/panda-angry.gif" alt="animated" width="400px"/>
+</p>
+
+
+## Linear speed
+
+As the saying goes, if it works, don't touch it. That's why I rescue the linear speed idea that I had in the section [Version 1 - Linear speed](#linear-speed), but this time the function is something like this: $f(x) = 1 / (x + epsilon)$, where $x$ is the angular speed.
+
+Another significant change is that now I have two different maximum linear speeds, one for the curves and the other for the straights.
+
+
 ## Curve detection
 
 I've sweated over this part. There are a lot of methods for comparing numbers, and after many attempts, I picked the easiest, and it worked.
@@ -149,17 +165,6 @@ In order to test the different methods, I coded a simple test, but it helped a l
 
 <p align="center">
   <img src="https://media1.tenor.com/m/HL9M53kSL_gAAAAC/king-lil-jay-10k.gif" alt="animated" width="400px" />
-</p>
-
-
-## Angular speed
-
-Now, the angular speed is being computed differently for curves and straights; there are two PIDs, one for curves and the other for straights. This is a big improvement since now I can keep the car straight on a straight line and faster than curves.
-
-
-The bad part is that I have to tune $k_p$ and $k_d$ twice.
-<p align="center">
-  <img src="https://media1.tenor.com/m/uCJe6w_xDr4AAAAC/panda-angry.gif" alt="animated" width="400px"/>
 </p>
 
 ## States
@@ -178,14 +183,6 @@ Now that I've developed a reliable method for curve detection, I'm able to imple
 </p>
 
 States bring that extra help when the car is going too fast before taking a curve or vice versa.
-
-## Linear speed
-
-As the saying goes, if it works, don't touch it. That's why I rescue the linear speed idea that I had in the section [Version 1 - Linear speed](#linear-speed), but this time the function is something like this: $f(x) = 1 / (x + epsilon)$, where $x$ is the angular speed.
-
-Another significant change is that now I have two different maximum linear speeds, one for the curves and the other for the straights.
-
-
 
 # Results
 

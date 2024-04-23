@@ -57,7 +57,7 @@ In this part, I have used an Aruco marker, which can be easily detected using th
 <p align="center">
   <img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/9b71b27a-7f6d-473e-af76-34c2bfd87e48
   " alt="image" width="800px">
-  <p align="center">Marker and camera position and orientation online.</p>
+  <p align="center">Marker, camera position and orientation online.</p>
 </p>
 
 I detect the Aruco marker and orientation recorded by the phone, and the camera position and orientation are updated in every recorded frame in real time.

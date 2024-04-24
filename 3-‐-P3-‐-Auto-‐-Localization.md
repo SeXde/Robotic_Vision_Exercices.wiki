@@ -71,5 +71,5 @@ I can't discuss too much in this part because almost everybody uses the same fun
 
 
 <div align="center">
-  <a href="https://youtu.be/PKWDkydQZRU"><img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/ba708c89-61fe-473e-aafd-059e858b453f" alt="Youtube video" width="100px"></a>
+  <a href="https://youtu.be/GMJRixRe9-Q"><img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/ba708c89-61fe-473e-aafd-059e858b453f" alt="Youtube video" width="100px"></a>
 </div>

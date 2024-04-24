@@ -56,8 +56,9 @@ I've used this technique over the classic OpenCV chessboard calibration because 
 
 In this part, I have used an Aruco marker, which can be easily detected using the Aruco library. Then, using the _cv2.solvePnP()_ function with the calibration parameters, we can obtain the translation and rotation vectors, and with these vectors, we can draw the marker axis and get the camera position and orientation.
 
+
 <p align="center">
-  <img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/9b71b27a-7f6d-473e-af76-34c2bfd87e48
+  <img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/c38aab41-e60b-4891-85d8-384b4e0145ea
   " alt="image" width="800px">
   <p align="center">Marker, camera position and orientation online.</p>
 </p>

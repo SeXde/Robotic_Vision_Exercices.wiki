@@ -58,8 +58,7 @@ In this part, I have used an Aruco marker, which can be easily detected using th
 
 
 <p align="center">
-  <img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/c38aab41-e60b-4891-85d8-384b4e0145ea
-  " alt="image" width="800px">
+  <img src="https://github.com/SeXde/Robotic_Vision_Exercices/assets/35387108/ee292a0e-9332-4ef7-ba27-9d323f794280" alt="image" width="800px">
   <p align="center">Marker, camera position and orientation online.</p>
 </p>
 
